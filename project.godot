@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Sambro City (Web)"
 config/description="Open world ispirato ai giochi criminali sandbox, ambientato a San Benedetto Val di Sambro."
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -41,3 +41,7 @@ common/physics_interpolation=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality.web=0
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality.web=0
+limits/opengl/max_lights_per_object.web=2
+lights_and_shadows/directional_shadow/size.web=2048

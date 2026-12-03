@@ -25,16 +25,27 @@ var audio: Node3D
 var radio: Node
 
 
+## Avanzamento del caricamento (0..1, descrizione) e fine: li ascolta il menu (scripts/menu.gd).
+signal loading(frac: float, label: String)
+signal world_ready
+
+## false = rigenera sempre il mondo senza usare (ne' scrivere) la cache.
+var use_cache := true
+var playing := false
+var sun: DirectionalLight3D
+var _stats_t := 0.0
+var _flags := ""
+
+
 func _ready() -> void:
 	_rng.seed = 42
 	_setup_input()
 	_setup_environment()
+	await _load_world()
 
-	map = MapBuilder.new()
-	map.name = "Mappa"
-	add_child(map)
-	map.build(MAP_DATA)
-
+	await _phase(0.92, "Arriva il protagonista")
+	hud = Hud.new()  # subito: traffico e Carabinieri lo usano gia' mentre il resto si prepara
+	add_child(hud)
 	player = Player.new()
 	player.name = "Giocatore"
 	add_child(player)
@@ -49,9 +60,13 @@ func _ready() -> void:
 	player.camera_rig = cam
 	player.hurt_taken.connect(func(a: float) -> void: hud.hurt_flash(a))
 	player.died.connect(_on_player_died)
+	# primo fotogramma con la telecamera: il browser compila gli shader (sul web anche 15-20 s)
+	await _phase(0.93, "Preparo la grafica, solo un attimo")
 
+	await _phase(0.94, "Parcheggio le auto")
 	_spawn_cars()
 	# traffico e pedoni attorno al giocatore (scripts/traffic.gd)
+	await _phase(0.96, "Traffico, pedoni e Carabinieri")
 	traffic = load("res://scripts/traffic.gd").new()
 	add_child(traffic)
 	traffic.setup(self)
@@ -60,6 +75,7 @@ func _ready() -> void:
 	add_child(police)
 	police.setup(self)
 	# suoni d'ambiente, motori ed effetti (scripts/audio.gd, sintetizzati da sound_bank.gd)
+	await _phase(0.98, "Accendo la radio")
 	audio = load("res://scripts/audio.gd").new()
 	add_child(audio)
 	audio.setup(self)
@@ -68,10 +84,103 @@ func _ready() -> void:
 	add_child(radio)
 	radio.setup(self)
 
-	hud = Hud.new()
-	add_child(hud)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	await _phase(0.99, "Ultimi ritocchi")
+	await _phase(1.0, "")
 	print("Mappa: %d edifici, %d strade carrabili, %d auto" % [map.building_count, map.drive_roads.size(), cars.size()])
+	loading.emit(1.0, "")
+	playing = true
+	_apply_debug_flags()
+	world_ready.emit()
+	if get_parent() == get_tree().root and get_tree().current_scene == self:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED  # avviato senza menu (F6 sulla scena)
+
+
+var _t_phase := 0
+var _phase_label := ""
+
+
+## Prove di prestazioni nel browser: index.html?stats, poi a gioco avviato si cambia
+## location.hash (es. #noshadow,notrees,nograss,nosmall,nofar,nonear,noterrain,nobuild,lowres,nofog).
+func _apply_debug_flags() -> void:
+	if not OS.has_feature("web"):
+		return
+	var f := str(JavaScriptBridge.eval("location.search + location.hash"))
+	if f == _flags:
+		return
+	_flags = f
+	print("Prove: ", _flags)
+	var on := func(k: String) -> bool: return k in _flags
+	sun.shadow_enabled = not on.call("noshadow")
+	get_viewport().scaling_3d_scale = 0.5 if on.call("lowres") else 1.0
+	(get_node("WorldEnvironment") as WorldEnvironment).environment.fog_enabled = not on.call("nofog")
+	for c in map.get_children():
+		var n := String(c.name)
+		if not c is Node3D:
+			continue
+		var hide := false
+		if n.begins_with("AlberiLontani"):
+			hide = on.call("notrees") or on.call("nofar")
+		elif n.begins_with("Alberi"):
+			hide = on.call("notrees") or on.call("nonear")
+		elif n == "Erba":
+			hide = on.call("nograss")
+		elif n.begins_with("Terreno_") or n == "MontagneLontane":
+			hide = on.call("noterrain")
+		elif n.begins_with("Edifici") or n.begins_with("Case") or n.begins_with("Muri") or n.begins_with("Tetti"):
+			hide = on.call("nobuild")
+		c.visible = not hide
+	_show_small(map, not on.call("nosmall"))
+	for sys in [traffic, police]:
+		if sys:
+			sys.process_mode = Node.PROCESS_MODE_DISABLED if on.call("noai") else Node.PROCESS_MODE_INHERIT
+	for c in cars:
+		if is_instance_valid(c) and c != current_car:
+			c.process_mode = Node.PROCESS_MODE_DISABLED if on.call("nocars") else Node.PROCESS_MODE_INHERIT
+
+
+func _show_small(n: Node, vis: bool) -> void:
+	for c in n.get_children():
+		if c is GeometryInstance3D and c.visibility_range_end > 0.0 and c.visibility_range_end <= 300.0 and not c is MultiMeshInstance3D:
+			c.visible = vis
+		_show_small(c, vis)
+
+
+func _phase(frac: float, label: String) -> void:
+	var now := Time.get_ticks_msec()
+	if _phase_label != "":
+		print("  %-34s %6d ms" % [_phase_label, now - _t_phase])
+	_t_phase = now
+	_phase_label = label
+	loading.emit(frac, label)
+	await get_tree().process_frame
+	if label != "":
+		print("    (fotogramma: %d ms)" % (Time.get_ticks_msec() - now))
+	_t_phase = Time.get_ticks_msec()
+
+
+## Mondo: dalla cache se c'e' (pochi secondi), altrimenti generato da capo e poi salvato.
+func _load_world() -> void:
+	var key := ""
+	if use_cache:
+		await _phase(0.0, "Cerco la mappa salvata")
+		key = MapBuilder.cache_key(MAP_DATA)
+		if MapBuilder.has_cache(key):
+			await _phase(0.05, "Carico la mappa salvata")
+			map = MapBuilder.load_cache(key)
+	if map:
+		map.name = "Mappa"
+		add_child(map)
+		await _phase(0.85, "Faccio crescere l'erba")
+		map.add_grass()
+		return
+	map = MapBuilder.new()
+	map.name = "Mappa"
+	add_child(map)
+	map.progress.connect(func(f: float, l: String) -> void: loading.emit(f * 0.85, l))
+	await map.build(MAP_DATA)
+	if use_cache:
+		await _phase(0.86, "Salvo la mappa per la prossima volta")
+		map.save_cache(key)
 
 
 # ------------------------------------------------------------------ input
@@ -101,6 +210,8 @@ func _setup_input() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not playing:
+		return
 	if event.is_action_pressed("interact"):
 		if current_car:
 			_exit_car()
@@ -146,10 +257,11 @@ func _setup_environment() -> void:
 	env.ssao_enabled = true
 
 	var we := WorldEnvironment.new()
+	we.name = "WorldEnvironment"
 	we.environment = env
 	add_child(we)
 
-	var sun := DirectionalLight3D.new()
+	sun = DirectionalLight3D.new()
 	sun.name = "Sole"
 	sun.rotation_degrees = Vector3(-48, -35, 0)
 	sun.light_energy = 1.1
@@ -157,6 +269,10 @@ func _setup_environment() -> void:
 	sun.directional_shadow_max_distance = 220.0
 	sun.directional_shadow_blend_splits = true
 	sun.shadow_normal_bias = 1.5
+	if OS.has_feature("web"):
+		# nel browser (WebGL) ogni fascia d'ombra ridisegna la scena: due fasce e distanza piu' corta
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		sun.directional_shadow_max_distance = 120.0
 	add_child(sun)
 
 
@@ -322,6 +438,20 @@ func _exit_car() -> void:
 
 
 func _process(delta: float) -> void:
+	if not playing:
+		return
+	if "stats" in _flags:
+		_stats_t -= delta
+		if _stats_t <= 0.0:
+			_stats_t = 2.0
+			_apply_debug_flags()
+			print("script %.1f ms  fisica %.1f ms  nav %.1f ms" % [Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+				Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0,
+				Performance.get_monitor(Performance.TIME_NAVIGATION_PROCESS) * 1000.0])
+			print("FPS %d  draw %d  primitivi %d  oggetti %d" % [Engine.get_frames_per_second(),
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME)])
 	_street_timer -= delta
 	if _street_timer <= 0.0:
 		_street_timer = 0.25

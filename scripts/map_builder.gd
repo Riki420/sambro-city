@@ -278,8 +278,28 @@ func _is_occupied(p: Vector2) -> bool:
 
 # ====================================================================== build
 
+## Avanzamento della generazione: frazione 0..1 e descrizione della fase (per la schermata di caricamento).
+signal progress(frac: float, label: String)
+
+var _t_step := 0
+var _step_label := ""
+
+
+## Segnala la fase successiva e lascia disegnare un fotogramma (sul web c'e' un solo thread:
+## senza questa pausa la pagina resterebbe bloccata fino alla fine).
+func _step(frac: float, label: String) -> void:
+	var now := Time.get_ticks_msec()
+	if _step_label != "":
+		print("  %-34s %6d ms" % [_step_label, now - _t_step])
+	_t_step = now
+	_step_label = label
+	progress.emit(frac, label)
+	await get_tree().process_frame
+
+
 func build(path: String) -> void:
 	var t0 := Time.get_ticks_msec()
+	await _step(0.0, "Leggo i dati della mappa")
 	_rng.seed = 1234
 	_noise.seed = 7
 	_noise.frequency = 0.004
@@ -297,6 +317,7 @@ func build(path: String) -> void:
 		if ovd is Dictionary:
 			_overrides = ovd
 
+	await _step(0.04, "Carico le quote del terreno")
 	_dem = TerrainDEM.new()
 	_dem.load_dir("res://data/terrain")
 	_setup_grid()
@@ -353,6 +374,7 @@ func build(path: String) -> void:
 				buildings.append([bpts, eb["tags"], int(eb["id"])])
 
 	# --- punti d'interesse (bar, negozi, banche...): assegnati all'edificio che li contiene
+	await _step(0.10, "Sistemo negozi e punti d'interesse")
 	_load_pois(buildings)
 
 	# --- piazze, parcheggi, campi sportivi, parchi (file a parte)
@@ -393,6 +415,7 @@ func build(path: String) -> void:
 					if kind == "square" and square_specs.has(str(int(el.get("id", 0)))):
 						_square_spec[_clean_poly(pp)[0]] = (square_specs[str(int(el.get("id", 0)))] as Dictionary).duplicate()
 
+	await _step(0.14, "Misuro gli edifici")
 	# --- impronta degli edifici su griglia da 1 m (le strade non devono entrarci)
 	for b in buildings:
 		var bp := _clean_poly(b[0])
@@ -417,8 +440,10 @@ func build(path: String) -> void:
 		_mark(c, 3, _town_cells)
 
 	# --- strade: polilinee fitte con quota liscia, poi spianamento del terreno
+	await _step(0.20, "Traccio le strade")
 	_prepare_roads(roads)
 	H_raw = H.duplicate()
+	await _step(0.28, "Spiano il terreno sotto le strade")
 	_flatten_under_roads(roads)
 	_level_plazas(plazas)
 	_carve_waterways(waterways)
@@ -440,26 +465,144 @@ func build(path: String) -> void:
 				spawn_point = p
 
 	# --- terreno
+	await _step(0.36, "Modello colline e prati")
 	var forest := _build_terrain(areas)
 	_build_outer_terrain()
 
 	# --- strade (marciapiedi, segnaletica, lampioni, guardrail) e acqua
+	await _step(0.46, "Asfalto, marciapiedi e lampioni")
 	RoadBuilder.new(self).build(roads)
+	await _step(0.62, "Piazze, parcheggi e torrenti")
 	_build_plazas(plazas)
 	_build_water(waterways)
 
 	# --- edifici
+	await _step(0.68, "Costruisco le case")
 	_build_buildings(buildings)
+	await _step(0.84, "Panchine, cassonetti e fontanelle")
 	# --- arredo stradale (cassonetti, fontanelle, panchine, distributore, fermate, bacheche)
 	load("res://scripts/street_furniture.gd").new(self).build()
 
 	# --- alberi
+	await _step(0.90, "Pianto gli alberi")
 	_build_trees(forest)
-	# --- erba in 3D attorno alla telecamera (scripts/grass_field.gd)
+	_limit_small_props(self)
+	await _step(0.97, "Faccio crescere l'erba")
+	add_grass()
+	await _step(1.0, "")
+	print("Mondo generato in %d ms (base %.0f m s.l.m.)" % [Time.get_ticks_msec() - t0, base_alt])
+
+
+# ====================================================================== cache
+## Il mondo generato viene salvato in user:// (sul web: nel browser, IndexedDB) come scena Godot,
+## insieme ai dati che servono a traffico, pedoni e carabinieri. Le volte successive si carica
+## in pochi secondi invece di rigenerarlo.
+
+## Aumentare quando cambia il modo di generare il mondo: la cache vecchia viene scartata.
+const WORLD_VERSION := 3
+const CACHE_SCENE := "user://mappa_cache.scn"
+const CACHE_KEY := "user://mappa_cache.key"
+const _CACHE_SCRIPTS := ["map_builder", "road_builder", "street_furniture", "tree_model", "terrain_dem", "grass_field"]
+
+
+func add_grass() -> void:
+	# erba in 3D attorno alla telecamera (scripts/grass_field.gd): non va in cache, si ricrea
 	var grass = load("res://scripts/grass_field.gd").new()
 	add_child(grass)
 	grass.setup(self)
-	print("Mondo generato in %d ms (base %.0f m s.l.m.)" % [Time.get_ticks_msec() - t0, base_alt])
+
+
+## Impronta dei dati e del codice che generano il mondo: se cambia qualcosa, la cache non vale piu'.
+static func cache_key(map_path: String) -> String:
+	var parts: Array = [str(WORLD_VERSION), str(Engine.get_version_info().get("string", ""))]
+	var files: Array = [map_path]
+	for dir in ["res://data", "res://data/terrain", "res://data/dtm"]:
+		for f in DirAccess.get_files_at(dir):
+			if f.get_extension() in ["json", "png", "f32"]:
+				files.append(dir.path_join(f))
+	for sc in _CACHE_SCRIPTS:
+		files.append("res://scripts/%s.gd" % sc)  # nel gioco esportato non c'e' il sorgente: conta WORLD_VERSION
+	for f in files:
+		parts.append(f + "=" + (FileAccess.get_md5(f) if FileAccess.file_exists(f) else "-"))
+	return "|".join(parts).md5_text()
+
+
+static func has_cache(key: String) -> bool:
+	return FileAccess.file_exists(CACHE_SCENE) and FileAccess.file_exists(CACHE_KEY) 			and FileAccess.get_file_as_string(CACHE_KEY).strip_edges() == key
+
+
+static func clear_cache() -> void:
+	for f in [CACHE_KEY, CACHE_SCENE]:
+		if FileAccess.file_exists(f):
+			DirAccess.remove_absolute(f)
+
+
+## Variabili dello script da salvare (niente oggetti che non siano risorse: generatori, lettore DEM...).
+func _cache_state() -> Dictionary:
+	var state := {}
+	for prop in get_script().get_script_property_list():
+		if not (prop["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE):
+			continue
+		var v = get(prop["name"])
+		if v is Object and not v is Resource:
+			continue
+		state[prop["name"]] = v
+	return state
+
+
+func save_cache(key: String) -> bool:
+	var t0 := Time.get_ticks_msec()
+	var grass := get_node_or_null("Erba")
+	if grass:
+		remove_child(grass)
+	_set_owner_rec(self)
+	set_meta("world_state", _cache_state())
+	var ps := PackedScene.new()
+	var err := ps.pack(self)
+	if err == OK:
+		err = ResourceSaver.save(ps, CACHE_SCENE, ResourceSaver.FLAG_COMPRESS)
+	remove_meta("world_state")
+	if grass:
+		add_child(grass)
+	if err != OK:
+		push_warning("Cache della mappa non salvata (errore %d)" % err)
+		clear_cache()
+		return false
+	var kf := FileAccess.open(CACHE_KEY, FileAccess.WRITE)
+	kf.store_string(key)
+	kf.close()
+	print("Mappa salvata in cache in %d ms" % (Time.get_ticks_msec() - t0))
+	return true
+
+
+func _set_owner_rec(n: Node) -> void:
+	for c in n.get_children():
+		c.owner = self
+		_set_owner_rec(c)
+
+
+## Carica la mappa dalla cache (null se manca o non e' valida). Va poi aggiunta all'albero
+## e completata con add_grass().
+static func load_cache(key: String) -> Node3D:
+	if not has_cache(key):
+		return null
+	var t0 := Time.get_ticks_msec()
+	var ps = ResourceLoader.load(CACHE_SCENE, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE)
+	if not ps is PackedScene:
+		clear_cache()
+		return null
+	var root = (ps as PackedScene).instantiate()
+	if root == null or not root.has_meta("world_state"):
+		if root:
+			root.free()
+		clear_cache()
+		return null
+	var state: Dictionary = root.get_meta("world_state")
+	for k in state:
+		root.set(k, state[k])
+	root.remove_meta("world_state")
+	print("Mappa caricata dalla cache in %d ms" % (Time.get_ticks_msec() - t0))
+	return root
 
 
 # ====================================================================== terreno
@@ -570,6 +713,9 @@ func _dtm_at(x: float, z: float) -> float:
 	return lerpf(lerpf(a, b, tx), lerpf(c, d, tx), tz)
 
 
+const TERRAIN_TILE := 64  # celle per lato dei riquadri del terreno (64 x 4 m = 256 m)
+
+
 func _build_terrain(areas: Array) -> PackedByteArray:
 	var n := gnx * gnz
 	var kind := PackedByteArray()  # 0 prato, 1 bosco, 2 paese, 3 campi, 4 acqua
@@ -635,36 +781,53 @@ func _build_terrain(areas: Array) -> PackedByteArray:
 				col = col.lerp(ROCK, 0.6)
 			colors[k] = Color(col.r + v, col.g + v, col.b + v * 0.5, nature)
 
-	var idx := PackedInt32Array()
-	idx.resize((gnx - 1) * (gnz - 1) * 6)
-	var q := 0
-	for j in gnz - 1:
-		for i in gnx - 1:
-			var k := j * gnx + i
-			idx[q] = k
-			idx[q + 1] = k + 1
-			idx[q + 2] = k + gnx + 1
-			idx[q + 3] = k
-			idx[q + 4] = k + gnx + 1
-			idx[q + 5] = k + gnx
-			q += 6
-
 	terrain_kind = kind
 	terrain_colors = colors
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = verts
-	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_COLOR] = colors
-	arrays[Mesh.ARRAY_TEX_UV] = uvs
-	arrays[Mesh.ARRAY_INDEX] = idx
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	mesh.surface_set_material(0, _terrain_material())
-	var mi := MeshInstance3D.new()
-	mi.name = "Terreno"
-	mi.mesh = mesh
-	add_child(mi)
+	# mesh a riquadri di TERRAIN_TILE celle: Godot disegna solo quelli inquadrati e, per le ombre,
+	# solo quelli vicini (un'unica mesh da 1,5 milioni di triangoli veniva disegnata sempre tutta)
+	var mat := _terrain_material()
+	for j0 in range(0, gnz - 1, TERRAIN_TILE):
+		for i0 in range(0, gnx - 1, TERRAIN_TILE):
+			var i1 := mini(i0 + TERRAIN_TILE, gnx - 1)
+			var j1 := mini(j0 + TERRAIN_TILE, gnz - 1)
+			var w := i1 - i0 + 1
+			var tv := PackedVector3Array()
+			var tn := PackedVector3Array()
+			var tc := PackedColorArray()
+			var tu := PackedVector2Array()
+			for j in range(j0, j1 + 1):
+				var a0 := j * gnx + i0
+				tv.append_array(verts.slice(a0, a0 + w))
+				tn.append_array(normals.slice(a0, a0 + w))
+				tc.append_array(colors.slice(a0, a0 + w))
+				tu.append_array(uvs.slice(a0, a0 + w))
+			var idx := PackedInt32Array()
+			idx.resize((w - 1) * (j1 - j0) * 6)
+			var q := 0
+			for j in j1 - j0:
+				for i in w - 1:
+					var k := j * w + i
+					idx[q] = k
+					idx[q + 1] = k + 1
+					idx[q + 2] = k + w + 1
+					idx[q + 3] = k
+					idx[q + 4] = k + w + 1
+					idx[q + 5] = k + w
+					q += 6
+			var arrays := []
+			arrays.resize(Mesh.ARRAY_MAX)
+			arrays[Mesh.ARRAY_VERTEX] = tv
+			arrays[Mesh.ARRAY_NORMAL] = tn
+			arrays[Mesh.ARRAY_COLOR] = tc
+			arrays[Mesh.ARRAY_TEX_UV] = tu
+			arrays[Mesh.ARRAY_INDEX] = idx
+			var mesh := ArrayMesh.new()
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			mesh.surface_set_material(0, mat)
+			var mi := MeshInstance3D.new()
+			mi.name = "Terreno_%d_%d" % [i0 / TERRAIN_TILE, j0 / TERRAIN_TILE]
+			mi.mesh = mesh
+			add_child(mi)
 
 	# collisione: heightmap con celle da GRID metri
 	var body := StaticBody3D.new()
@@ -2389,15 +2552,25 @@ func _dist_to_poly(q: Vector2, poly: PackedVector2Array) -> float:
 
 # ====================================================================== edifici
 
+const BUILDING_TILE := 150.0  # metri: edifici raggruppati per riquadro (vedi _build_terrain)
+
+
 func _build_buildings(buildings: Array) -> void:
-	var walls := _new_st()
-	var roofs := _new_st()
+	var tiles := {}  # riquadro -> [muri, tetti]
 	var faces := PackedVector3Array()
 	for b in buildings:
-		if _add_building(b[0], b[1], b[2], walls, roofs, faces):
+		var c := Vector2.ZERO
+		for p in b[0]:
+			c += p
+		c /= maxi(1, b[0].size())
+		var key := Vector2i(floori(c.x / BUILDING_TILE), floori(c.y / BUILDING_TILE))
+		if not tiles.has(key):
+			tiles[key] = [_new_st(), _new_st()]
+		if _add_building(b[0], b[1], b[2], tiles[key][0], tiles[key][1], faces):
 			building_count += 1
-	_commit(walls, true, "Muri")
-	_commit(roofs, true, "Tetti")
+	for key in tiles:
+		_commit(tiles[key][0], true, "Muri")
+		_commit(tiles[key][1], true, "Tetti")
 	if faces.size() > 0:
 		var body := StaticBody3D.new()
 		body.name = "EdificiCollisioni"
@@ -3902,16 +4075,41 @@ func _build_trees(forest: PackedByteArray) -> void:
 	for sp in by_species:
 		var near_mesh := TreeModel.mesh(sp, true)
 		var far_mesh := TreeModel.mesh(sp, false)
+		# alberi lontani: blocchi grandi (FAR_CHUNK), si vedono quasi sempre tutti e ogni blocco
+		# e' una chiamata di disegno in piu' (sul web costano molto)
+		var far_chunks := {}
 		for key in by_species[sp]:
 			var list: Array[Transform3D] = by_species[sp][key]
 			var n := _multimesh(near_mesh, list, Vector3.ZERO, "Alberi", 260.0)
 			n.visibility_range_end_margin = 40.0
 			n.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-			var f := _multimesh(far_mesh, list, Vector3.ZERO, "AlberiLontani", 2500.0)
+			var fkey := Vector2i(floori(key.x * 125.0 / FAR_CHUNK), floori(key.y * 125.0 / FAR_CHUNK))
+			if not far_chunks.has(fkey):
+				far_chunks[fkey] = [] as Array[Transform3D]
+			far_chunks[fkey].append_array(list)
+		for fkey in far_chunks:
+			var f := _multimesh(far_mesh, far_chunks[fkey], Vector3.ZERO, "AlberiLontani", 2500.0)
 			f.visibility_range_begin = 260.0
 			f.visibility_range_begin_margin = 40.0
 			f.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 			f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+const FAR_CHUNK := 750.0
+
+
+## Oggetti piccoli (cartelli, insegne, pali, scritte): inutile disegnarli da lontano.
+func _limit_small_props(n: Node) -> void:
+	for c in n.get_children():
+		if c is Label3D:
+			if c.visibility_range_end == 0.0:
+				c.visibility_range_end = 120.0
+		elif c is MeshInstance3D and c.mesh and c.visibility_range_end == 0.0:
+			var sz: Vector3 = c.get_aabb().size
+			if maxf(sz.x, maxf(sz.y, sz.z)) < 12.0:
+				c.visibility_range_end = 300.0
+				c.visibility_range_end_margin = 20.0
+		_limit_small_props(c)
 
 
 func _multimesh(mesh: Mesh, transforms: Array[Transform3D], offset: Vector3, node_name: String,
@@ -3924,7 +4122,7 @@ func _multimesh(mesh: Mesh, transforms: Array[Transform3D], offset: Vector3, nod
 		var t := transforms[i]
 		mm.set_instance_transform(i, Transform3D(t.basis, t.origin + t.basis * offset))
 	var mmi := MultiMeshInstance3D.new()
-	mmi.name = node_name
+	mmi.name = _unique_name(node_name)
 	mmi.multimesh = mm
 	if max_distance > 0.0:
 		mmi.visibility_range_end = max_distance
@@ -3972,11 +4170,21 @@ func _commit(st: SurfaceTool, shadows: bool, node_name: String) -> void:
 	var detail_mode: int = {"Strade": 0, "Muri": 1, "Tetti": 2, "MuriDiSostegno": 3, "Segnaletica": 4}.get(node_name, -1)
 	mesh.surface_set_material(0, _detail_material(detail_mode) if detail_mode >= 0 else _vc_material())
 	var mi := MeshInstance3D.new()
-	mi.name = node_name
+	mi.name = _unique_name(node_name)
 	mi.mesh = mesh
 	if not shadows:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
+
+
+## Nomi leggibili anche per i nodi ripetuti (Muri, Muri_2, ...): altrimenti Godot li chiama @MeshInstance3D@123.
+var _name_count := {}
+
+
+func _unique_name(base: String) -> String:
+	var i: int = _name_count.get(base, 0) + 1
+	_name_count[base] = i
+	return base if i == 1 else "%s_%d" % [base, i]
 
 
 func _clean_poly(pts: PackedVector2Array) -> PackedVector2Array:
