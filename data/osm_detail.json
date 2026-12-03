@@ -1,0 +1,518 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T17:51:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3778336441,
+  "lat": 44.2149593,
+  "lon": 11.2288052,
+  "tags": {
+    "check_date": "2024-11-10",
+    "description:it": "CAI 025-026",
+    "hiking": "yes",
+    "information": "guidepost",
+    "operator": "CAI Bologna",
+    "operator:website": "https://www.caibo.it/",
+    "source": "survey:CAI",
+    "source:ref": "9224002",
+    "tourism": "information",
+    "wikimedia_commons": "File:CAI 025-026 (Case Musolesi V2).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 4762846691,
+  "lat": 44.2155436,
+  "lon": 11.2330877,
+  "tags": {
+    "addr:city": "San Benedetto Val di Sambro",
+    "addr:country": "IT",
+    "addr:housenumber": "39",
+    "addr:postcode": "40048",
+    "addr:province": "Bologna",
+    "addr:street": "Via Roma",
+    "alt_name": "Municipio di San Benedetto Val di Sambro",
+    "amenity": "townhall",
+    "email": "comune.sanbenedettovaldisambro@cert.provincia.bo.it",
+    "fax": "+39 0534 95595",
+    "name": "Comune di San Benedetto Val di Sambro",
+    "phone": "+39 0534 95026",
+    "ref:vatin": "IT80014530374",
+    "website": "https://www.comune.sanbenedettovaldisambro.bo.it/",
+    "wikidata": "Q134672869"
+  }
+},
+{
+  "type": "node",
+  "id": 4762855434,
+  "lat": 44.2158792,
+  "lon": 11.2342789,
+  "tags": {
+    "addr:city": "San Benedetto Val di Sambro",
+    "addr:housenumber": "4",
+    "addr:postcode": "40048",
+    "addr:street": "Via Roma",
+    "amenity": "library",
+    "email": "paolo.barbi@unioneappennino.bo.it",
+    "fax": "+39 053495595",
+    "level": "-1",
+    "name": "Biblioteca comunale Gastone Stefanini",
+    "phone": "+39 053495026",
+    "ref:isil": "IT-BO0258",
+    "website": "https://www.comune.sanbenedettovaldisambro.bo.it/Main/Main.asp?doc=15212",
+    "wikidata": "Q112759286"
+  }
+},
+{
+  "type": "node",
+  "id": 4762855490,
+  "lat": 44.2156047,
+  "lon": 11.2328080,
+  "tags": {
+    "addr:city": "San Benedetto Val di Sambro",
+    "addr:housenumber": "45",
+    "addr:street": "Via Roma",
+    "amenity": "police",
+    "operator": "Arma dei Carabinieri",
+    "operator:short": "Carabinieri",
+    "operator:wikidata": "Q54852"
+  }
+},
+{
+  "type": "node",
+  "id": 5140920663,
+  "lat": 44.2155401,
+  "lon": 11.2335634,
+  "tags": {
+    "addr:housenumber": "27",
+    "addr:street": "Via Roma",
+    "amenity": "bank",
+    "name": "BCC Credito Cooperativo Monterenzio",
+    "opening_hours": "Mo-Fr 08:35-13:10"
+  }
+},
+{
+  "type": "node",
+  "id": 5140955290,
+  "lat": 44.2155806,
+  "lon": 11.2335633,
+  "tags": {
+    "addr:housenumber": "27",
+    "addr:street": "Via Roma",
+    "amenity": "atm",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 5402813743,
+  "lat": 44.2131464,
+  "lon": 11.2367465,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Lo stuzzichino"
+  }
+},
+{
+  "type": "node",
+  "id": 5853343584,
+  "lat": 44.2184916,
+  "lon": 11.2382310,
+  "tags": {
+    "amenity": "fuel",
+    "operator": "Gironi Michele",
+    "ref:mise": "34903"
+  }
+},
+{
+  "type": "node",
+  "id": 7515407186,
+  "lat": 44.2166047,
+  "lon": 11.2360626,
+  "tags": {
+    "addr:city": "San Benedetto Val di Sambro",
+    "addr:housenumber": "17",
+    "addr:postcode": "40048",
+    "addr:street": "Via Risorgimento",
+    "amenity": "pharmacy",
+    "brand": "Farmacie Federfarma Bologna",
+    "contact:phone": "+39 0534 95104",
+    "contact:whatsapp": "+39 342 6217906",
+    "description:it": "Consegna gratuita COMUNE E ZONE LIMITROFE",
+    "dispensing": "yes",
+    "email": "farmaciaspeghini@gmail.com",
+    "healthcare": "pharmacy",
+    "name": "Farmacia Speghini",
+    "network": "Farmacie Federfarma Bologna",
+    "payment:cash": "yes",
+    "source": "ds4273",
+    "website": "https://www.italyfarma.it/"
+  }
+},
+{
+  "type": "node",
+  "id": 7529501622,
+  "lat": 44.2144005,
+  "lon": 11.2420729,
+  "tags": {
+    "amenity": "bbq"
+  }
+},
+{
+  "type": "node",
+  "id": 7529501623,
+  "lat": 44.2143948,
+  "lon": 11.2422097,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "node",
+  "id": 7688458962,
+  "lat": 44.2122576,
+  "lon": 11.2365377,
+  "tags": {
+    "amenity": "waste_disposal",
+    "operator": "HERA"
+  }
+},
+{
+  "type": "node",
+  "id": 7810328452,
+  "lat": 44.2233037,
+  "lon": 11.2529442,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 8078935364,
+  "lat": 44.2157554,
+  "lon": 11.2346173,
+  "tags": {
+    "amenity": "atm",
+    "currency:EUR": "yes",
+    "network": "Postamat",
+    "opening_hours": "24/7",
+    "operator": "Poste Italiane"
+  }
+},
+{
+  "type": "node",
+  "id": 9018145430,
+  "lat": 44.2277512,
+  "lon": 11.2211959,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "timetable",
+    "highway": "bus_stop",
+    "name": "Bivio Ca' di Martino",
+    "network": "TPER",
+    "network:wikidata": "Q3997843",
+    "network:wikipedia": "it:Trasporto Passeggeri Emilia-Romagna",
+    "operator": "TPER",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9018145431,
+  "lat": 44.2279904,
+  "lon": 11.2212593,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "timetable",
+    "highway": "bus_stop",
+    "network": "TPER",
+    "network:wikidata": "Q3997843",
+    "network:wikipedia": "it:Trasporto Passeggeri Emilia-Romagna",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9085905229,
+  "lat": 44.2078513,
+  "lon": 11.2483544,
+  "tags": {
+    "addr:city": "San Benedetto Val di Sambro",
+    "addr:housenumber": "33",
+    "addr:postcode": "40048",
+    "addr:street": "Via Cà di Monti",
+    "capacity": "5",
+    "charge": "30€/Night (Camper 2 adults and 1 +393317515432",
+    "dog": "yes",
+    "group_only": "no",
+    "name": "Agriturismo Fattoria Cà di Sole",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "phone": "+393317515432",
+    "power_supply": "yes",
+    "reservation": "yes",
+    "sanitary_dump_station": "no",
+    "shower": "yes",
+    "toilets": "yes",
+    "tourism": "camp_site",
+    "website": "https://www.cadisole.it",
+    "wikidata": "Q111878500"
+  }
+},
+{
+  "type": "node",
+  "id": 9954058771,
+  "lat": 44.2061380,
+  "lon": 11.2242127,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 11963472493,
+  "lat": 44.2150549,
+  "lon": 11.2287966,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "fee": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12129482186,
+  "lat": 44.2141863,
+  "lon": 11.2197864,
+  "tags": {
+    "amenity": "recycling"
+  }
+},
+{
+  "type": "node",
+  "id": 12129482187,
+  "lat": 44.2141714,
+  "lon": 11.2197172,
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:markings": "zebra",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12129482317,
+  "lat": 44.2243156,
+  "lon": 11.2197422,
+  "tags": {
+    "amenity": "recycling"
+  }
+},
+{
+  "type": "node",
+  "id": 12129482324,
+  "lat": 44.2275875,
+  "lon": 11.2204611,
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:markings": "zebra",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12135152800,
+  "lat": 44.2132320,
+  "lon": 11.2257523,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 12335646360,
+  "lat": 44.2144339,
+  "lon": 11.2383356,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "fee": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12335646361,
+  "lat": 44.2156615,
+  "lon": 11.2345064,
+  "tags": {
+    "check_date": "2025-08-18",
+    "description:it": "CAI 026-059-AT",
+    "hiking": "yes",
+    "information": "guidepost",
+    "operator": "CAI Bologna",
+    "operator:website": "https://www.caibo.it/",
+    "source": "survey:CAI",
+    "source:ref": "9224002",
+    "tourism": "information",
+    "wikimedia_commons": "File:CAI 026-059 (San Benedetto).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12391616205,
+  "lat": 44.2132586,
+  "lon": 11.2381933,
+  "tags": {
+    "amenity": "recycling",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12391616375,
+  "lat": 44.2118855,
+  "lon": 11.2400148,
+  "tags": {
+    "amenity": "recycling",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12391616440,
+  "lat": 44.2187646,
+  "lon": 11.2329351,
+  "tags": {
+    "amenity": "recycling",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12580247903,
+  "lat": 44.2081357,
+  "lon": 11.2300932,
+  "tags": {
+    "description:it": "CAI 024-025",
+    "information": "guidepost",
+    "operator": "CAI Bologna",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13191443052,
+  "lat": 44.2143791,
+  "lon": 11.2375135,
+  "tags": {
+    "check_date": "2025-10-03",
+    "hiking": "yes",
+    "information": "guidepost",
+    "operator": "CAI Bologna",
+    "tourism": "information",
+    "wikimedia_commons": "File:CAI_927_(via_Sambulano).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 13338125500,
+  "lat": 44.2074303,
+  "lon": 11.2300257,
+  "tags": {
+    "artist_name": "Simona Cavatoni/Denis Camuffo",
+    "artwork_type": "installation",
+    "name": "Gufo Giovannino",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 13338160101,
+  "lat": 44.2080804,
+  "lon": 11.2300019,
+  "tags": {
+    "amenity": "parking"
+  }
+},
+{
+  "type": "node",
+  "id": 13338160102,
+  "lat": 44.2157077,
+  "lon": 11.2344889,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 13994562932,
+  "lat": 44.2163438,
+  "lon": 11.2353741,
+  "tags": {
+    "amenity": "charging_station",
+    "capacity": "2",
+    "panoramax": "8881fd38-b649-4629-a272-b3839afc57fc"
+  }
+},
+{
+  "type": "node",
+  "id": 13994562934,
+  "lat": 44.2161534,
+  "lon": 11.2353974,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "way",
+  "id": 156521674,
+  "bounds": {
+    "minlat": 44.2156893,
+    "minlon": 11.2338695,
+    "maxlat": 44.2157492,
+    "maxlon": 11.2339580
+  },
+  "geometry": [
+    { "lat": 44.2156997, "lon": 11.2338695 },
+    { "lat": 44.2157492, "lon": 11.2338827 },
+    { "lat": 44.2157388, "lon": 11.2339580 },
+    { "lat": 44.2156893, "lon": 11.2339448 },
+    { "lat": 44.2156997, "lon": 11.2338695 }
+  ],
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "source": "Regione Emilia Romagna",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 974124543,
+  "bounds": {
+    "minlat": 44.2158138,
+    "minlon": 11.2340042,
+    "maxlat": 44.2158761,
+    "maxlon": 11.2344359
+  },
+  "geometry": [
+    { "lat": 44.2158138, "lon": 11.2344359 },
+    { "lat": 44.2158550, "lon": 11.2344270 },
+    { "lat": 44.2158761, "lon": 11.2340349 },
+    { "lat": 44.2158408, "lon": 11.2340042 }
+  ],
+  "tags": {
+    "barrier": "fence"
+  }
+}
+
+  ]
+}

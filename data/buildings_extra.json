@@ -1,0 +1,89 @@
+{
+ "_info": "Edifici che mancano in OpenStreetMap, ricalcati dall'ortofoto AGEA 2020 (Regione Emilia-Romagna). Coordinate [lat, lon].",
+ "buildings": [
+  {
+   "id": -1,
+   "tags": {
+    "building": "yes",
+    "roof:shape": "flat"
+   },
+   "note": "fabbricato con tetto piano grigio a sud di Via Roma (dietro al palazzo 156521501)",
+   "coords": [
+    [
+     44.2153966,
+     11.2336957
+    ],
+    [
+     44.2153933,
+     11.2339314
+    ],
+    [
+     44.215293,
+     11.2339314
+    ],
+    [
+     44.2152962,
+     11.2336914
+    ]
+   ]
+  },
+  {
+   "id": -2,
+   "tags": {
+    "building": "yes"
+   },
+   "note": "porticato lungo a nord del parcheggio del ristorante (Via Bosco dei Grilli)",
+   "coords": [
+    [
+     44.2132998,
+     11.2365041
+    ],
+    [
+     44.2132749,
+     11.2368174
+    ],
+    [
+     44.2131392,
+     11.2371934
+    ],
+    [
+     44.2130759,
+     11.237159
+    ],
+    [
+     44.2132035,
+     11.2368099
+    ],
+    [
+     44.2132297,
+     11.2365009
+    ]
+   ]
+  },
+  {
+   "id": -3,
+   "tags": {
+    "building": "yes"
+   },
+   "note": "corpo basso del ristorante Lo Stuzzichino davanti alla torre 156521515",
+   "coords": [
+    [
+     44.2130587,
+     11.2367309
+    ],
+    [
+     44.2130859,
+     11.2366657
+    ],
+    [
+     44.2131944,
+     11.2367535
+    ],
+    [
+     44.2131673,
+     11.2368187
+    ]
+   ]
+  }
+ ]
+}

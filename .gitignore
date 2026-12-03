@@ -1,0 +1,12 @@
+# Cache e file generati da Godot (contiene anche il codice di accoppiamento del plugin AI Bridge:
+# .godot/godot-ai-bridge.json non deve mai essere condiviso)
+.godot/
+*.import
+# Eccezione: questi file vanno esportati così come sono (importer "keep"), servono anche nel repo
+!data/terrain/*.png.import
+!radio/**/*.import
+
+# Export web (pubblicato sul branch gh-pages)
+build/
+# Configurazione locale di Claude/MCP
+.mcp.json

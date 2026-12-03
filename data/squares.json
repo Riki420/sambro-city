@@ -1,0 +1,7 @@
+{
+  "_info": "Schede delle piazze (id della way OSM). flush = a filo strada (niente terrazza con scalini; il piano segue la pendenza della via); surface = porfido | ghiaia | pietra; band = fascia in porfido larga N metri lungo la strada; trees = road_row (fila lungo la strada) | center (uno al centro) | none | edges (default: lungo tutti i bordi); benches, tables = arredi. Fonti: ortofoto AGEA 2020 e Street View (dicembre 2026).",
+  "714705780": {"name": "Piazzale davanti alla chiesa (lato est)", "flush": true, "surface": "ghiaia", "band": 3.4, "trees": "road_row", "tree_step": 7.5, "benches": true,
+    "note": "piazzale in ghiaia battuta alla quota della strada, fila di grandi tigli con panchine lungo la via, balaustra bianca sul lato valle, auto in sosta sul lato est"},
+  "974124545": {"name": "Piazzetta in porfido (lato ovest della chiesa)", "flush": true, "surface": "porfido", "trees": "center", "tables": 2,
+    "note": "cubetti di porfido a filo strada, un albero giovane al centro, tavoli da picnic, auto in sosta ai lati"}
+}

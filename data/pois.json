@@ -1,0 +1,20 @@
+{
+  "pois": [
+    {"name": "Bar Sport Caffè della Fontana", "kind": "bar", "lat": 44.2155446, "lon": 11.2343, "sign": "Bar Sport", "bg": [0.55, 0.08, 0.1], "fg": [0.98, 0.95, 0.88], "note": "tende bordeaux, tavolini e fioriere sul marciapiede"},
+    {"name": "Bar Tabaccheria Lambro", "kind": "tabacchi", "lat": 44.2152085, "lon": 11.2346592, "sign": "TABACCHERIA LAMBRO", "bg": [0.95, 0.92, 0.84], "fg": [0.25, 0.18, 0.12], "note": "fascia crema sotto la tettoia in coppi condivisa con Bayon's"},
+    {"name": "Bayon's Caffè", "kind": "bar", "lat": 44.2151537, "lon": 11.2346068, "sign": "BAYON'S CAFFE'", "bg": [0.95, 0.92, 0.84], "fg": [0.25, 0.18, 0.12], "note": "tettoia in coppi su pali di legno, dehors con staccionata"},
+    {"name": "Pizzeria Lo Stuzzichino", "kind": "ristorante", "lat": 44.213108, "lon": 11.236767, "sign": "Lo Stuzzichino", "bg": [0.42, 0.48, 0.56], "fg": [0.97, 0.97, 0.95], "note": "facciata grigio-azzurra sotto la tettoia in coppi"},
+    {"name": "Coop", "kind": "supermercato", "lat": 44.2148444, "lon": 11.2343704, "bg": [0.6, 0.57, 0.52], "fg": [0.8, 0.1, 0.12], "note": "pensilina rossa sull'edificio moderno grigio", "sign": "coop", "scale": 2.5},
+    {"name": "Despar", "kind": "supermercato", "lat": 44.2155866, "lon": 11.2341512},
+    {"name": "Farmacia Speghini", "kind": "farmacia", "lat": 44.2166269, "lon": 11.2360321, "sign": "FARMACIA", "bg": [0.08, 0.3, 0.2], "fg": [0.95, 0.95, 0.9], "cross": [0.1, 0.8, 0.3], "note": "insegne verde scuro sopra le due vetrine, palazzina bianca con balconi"},
+    {"name": "Parafarmacia San Benedetto", "kind": "farmacia", "lat": 44.2158042, "lon": 11.2331314, "sign": "PARAFARMACIA", "bg": [0.96, 0.96, 0.94], "fg": [0.1, 0.25, 0.6], "cross": [0.15, 0.35, 0.8], "note": "pannello bianco con scritte blu, croce blu a bandiera"},
+    {"name": "BCC Felsinea", "kind": "banca", "lat": 44.2153957, "lon": 11.2346779, "sign": "BCC Felsinea", "bg": [0.1, 0.42, 0.28], "fg": [1, 1, 1], "note": "palazzina gialla con zoccolo in pietra, targa verde"},
+    {"name": "Poste Italiane", "kind": "posta", "lat": 44.2159, "lon": 11.23439},
+    {"name": "Municipio", "kind": "municipio", "lat": 44.2155436, "lon": 11.2330877, "sign": "MUNICIPIO", "bg": [0.94, 0.93, 0.9], "fg": [0.3, 0.15, 0.1], "note": "palazzo color mattone con finestre ad arco e scalinata"},
+    {"name": "Biblioteca Comunale", "kind": "biblioteca", "lat": 44.2158792, "lon": 11.2342789},
+    {"name": "Parrucchiere Giada Flash", "kind": "parrucchiere", "lat": 44.2132671, "lon": 11.236061},
+    {"name": "Stazione Carabinieri", "kind": "carabinieri", "lat": 44.2156047, "lon": 11.232808, "sign": "CARABINIERI", "bg": [0.07, 0.11, 0.25], "fg": [1, 1, 1], "note": "Stazione Carabinieri di San Benedetto Val di Sambro, Via Roma 45 (posizione da OpenStreetMap, nodo 4762855490)"},
+    {"name": "Poliambulatorio", "kind": "medico", "lat": 44.2151808, "lon": 11.2350745, "sign": "POLIAMBULATORIO", "bg": [0.95, 0.95, 0.93], "fg": [0.05, 0.4, 0.3], "note": "Poliambulatorio di San Benedetto Val di Sambro, Via Resistenza 2/1 (indirizzo da tabella AUSL Bologna; posizione dal civico 2 su OpenStreetMap, nodo 4762846617). Qui ricompare il giocatore dopo il ricovero."}
+  ],
+  "_info": "Punti d'interesse del centro (Google Maps, dicembre 2026). Il gioco li assegna all'edificio che li contiene o al piu' vicino entro 15 m. Campi opzionali dell'insegna: sign (testo), bg/fg (colori), cross (croce a bandiera). scale = ingrandimento dell'insegna."
+}

@@ -1,0 +1,68 @@
+{
+ "_info": "Aree aggiunte a mano (stesso formato di osm_extra.json): campi del Centro Sportivo F. Taglioli visti dal satellite, dicembre 2026.",
+ "elements": [
+  {
+   "type": "way",
+   "id": -101,
+   "tags": {
+    "leisure": "pitch",
+    "sport": "multi",
+    "surface": "blue",
+    "note": "campo polivalente blu (Tutti su!!!)"
+   },
+   "geometry": [
+    {
+     "lat": 44.2164908,
+     "lon": 11.2362985
+    },
+    {
+     "lat": 44.2163642,
+     "lon": 11.2365742
+    },
+    {
+     "lat": 44.2162375,
+     "lon": 11.2364438
+    },
+    {
+     "lat": 44.2163642,
+     "lon": 11.2361681
+    },
+    {
+     "lat": 44.2164908,
+     "lon": 11.2362985
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": -102,
+   "tags": {
+    "leisure": "pitch",
+    "sport": "skateboard",
+    "note": "area skate verde chiaro con rampe"
+   },
+   "geometry": [
+    {
+     "lat": 44.2163642,
+     "lon": 11.2361681
+    },
+    {
+     "lat": 44.2162375,
+     "lon": 11.2364438
+    },
+    {
+     "lat": 44.21612,
+     "lon": 11.2363235
+    },
+    {
+     "lat": 44.216243,
+     "lon": 11.2360478
+    },
+    {
+     "lat": 44.2163642,
+     "lon": 11.2361681
+    }
+   ]
+  }
+ ]
+}

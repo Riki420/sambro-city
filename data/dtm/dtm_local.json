@@ -1,0 +1,11 @@
+{
+ "x0": -1950.0,
+ "z0": -1600.0,
+ "step": 4.0,
+ "nx": 976,
+ "nz": 801,
+ "nodata": -9999.0,
+ "lat0": 44.2165,
+ "lon0": 11.235,
+ "source": "Regione Emilia-Romagna, DTM 5x5 (WCS dtm5x5, EPSG:7791) - CC-BY 4.0"
+}

@@ -1,0 +1,28 @@
+{
+ "_info": "Punti di controllo altimetrico: quota (m s.l.m.) riportata dalle panoramiche di Street View, raccolte nei giri di dicembre 2026. Servono a verificare e correggere il modello del terreno.",
+ "points": [
+  {"lat": 44.2156105, "lon": 11.2345822, "alt": 607, "where": "Via Risorgimento / piazza"},
+  {"lat": 44.2120995, "lon": 11.2397554, "alt": 669, "where": "SP60 Via Bologna"},
+  {"lat": 44.213416, "lon": 11.2376278, "alt": 652, "where": "Via G. Marconi 55"},
+  {"lat": 44.2156487, "lon": 11.2444145, "alt": 724, "where": "Via della Collina 4"},
+  {"lat": 44.2152918, "lon": 11.2197415, "alt": 592, "where": "Via Provinciale S. Andrea 19"},
+  {"lat": 44.2116446, "lon": 11.2360413, "alt": 644, "where": "Via Caduti del Lavoro 25"},
+  {"lat": 44.2201287, "lon": 11.2387078, "alt": 635, "where": "Via della Chiesa 4"},
+  {"lat": 44.215433, "lon": 11.2319267, "alt": 595, "where": "Via Musolesi 2"},
+  {"lat": 44.2156358, "lon": 11.2342323, "alt": 607, "where": "Via Roma 6"},
+  {"lat": 44.2150942, "lon": 11.2339418, "alt": 602, "where": "Via Erbosa 1"},
+  {"lat": 44.2154607, "lon": 11.234889, "alt": 612, "where": "Via Resistenza 2"},
+  {"lat": 44.2152801, "lon": 11.2353491, "alt": 619, "where": "Via Resistenza 5"},
+  {"lat": 44.214466, "lon": 11.2346437, "alt": 628, "where": "Via dei Poggioli 10"},
+  {"lat": 44.2160233, "lon": 11.2355453, "alt": 600, "where": "Via Risorgimento 15"},
+  {"lat": 44.2157435, "lon": 11.2347547, "alt": 606, "where": "Via Risorgimento 9"},
+  {"lat": 44.215229, "lon": 11.2344984, "alt": 610, "where": "SP60 7"},
+  {"lat": 44.2149977, "lon": 11.2343029, "alt": 612, "where": "SP60 15"},
+  {"lat": 44.2147698, "lon": 11.2341036, "alt": 614, "where": "SP60 29"},
+  {"lat": 44.2150802, "lon": 11.2320084, "alt": 591, "where": "Via Musolesi 5"},
+  {"lat": 44.2155732, "lon": 11.2323879, "alt": 600, "where": "Via Roma 54"},
+  {"lat": 44.2156772, "lon": 11.2327411, "alt": 603, "where": "Via Roma 48"},
+  {"lat": 44.2157409, "lon": 11.2332197, "alt": 605, "where": "Via Roma 36"},
+  {"lat": 44.21568, "lon": 11.23372, "alt": 607, "where": "Via Roma 27"}
+ ]
+}

@@ -1,0 +1,20 @@
+AUTORADIO DI SAMBRO CITY
+========================
+
+Metti qui i brani che vuoi sentire in auto (MP3, OGG o WAV).
+
+- Ogni sottocartella e' una stazione: il nome della cartella e' il nome della stazione.
+    radio/Radio Appennino/brano1.mp3
+    radio/Rock FM/brano2.mp3
+- I file messi direttamente qui formano la stazione "Radio Sambro".
+- Il titolo mostrato a schermo e' il nome del file (es. "Artista - Titolo.mp3").
+
+In auto: Q o rotella del mouse giu' = stazione successiva, rotella su = precedente.
+Dopo l'ultima stazione c'e' "Radio spenta".
+
+Le stazioni vanno "in diretta": se cambi stazione e poi torni, il brano e' andato avanti.
+
+La cartella viene cercata anche accanto all'eseguibile del gioco (cartella "radio"),
+in user://radio e nella cartella indicata dalla variabile d'ambiente SAMBRO_RADIO.
+
+Usa solo musica che hai il diritto di ascoltare. I file di questa cartella non fanno parte del gioco.

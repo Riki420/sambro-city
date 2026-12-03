@@ -1,0 +1,1421 @@
+﻿{
+ "radius": 700.0,
+ "buildings_in_radius": 154,
+ "covered": 100,
+ "viewpoints": [
+  {
+   "street": "Via San Martino",
+   "lat": 44.219696,
+   "lon": 11.229629,
+   "buildings": [
+    {
+     "id": 156521664,
+     "bearing": 7,
+     "dist": 15,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via San Martino",
+   "lat": 44.220013,
+   "lon": 11.229662,
+   "buildings": [
+    {
+     "id": 156521569,
+     "bearing": 99,
+     "dist": 12,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521664,
+     "bearing": 183,
+     "dist": 21,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521882,
+     "bearing": 322,
+     "dist": 17,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.218403,
+   "lon": 11.236281,
+   "buildings": [
+    {
+     "id": 156522102,
+     "bearing": 131,
+     "dist": 25,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.218751,
+   "lon": 11.237033,
+   "buildings": [
+    {
+     "id": 156521818,
+     "bearing": 102,
+     "dist": 26,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.218813,
+   "lon": 11.23819,
+   "buildings": [
+    {
+     "id": 156521666,
+     "bearing": 147,
+     "dist": 25,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.218489,
+   "lon": 11.238095,
+   "buildings": [
+    {
+     "id": 156521663,
+     "bearing": 124,
+     "dist": 16,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521666,
+     "bearing": 55,
+     "dist": 26,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521671,
+     "bearing": 261,
+     "dist": 24,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.218171,
+   "lon": 11.237925,
+   "buildings": [
+    {
+     "id": 156521875,
+     "bearing": 151,
+     "dist": 30,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.21789,
+   "lon": 11.237721,
+   "buildings": [
+    {
+     "id": 156521929,
+     "bearing": 313,
+     "dist": 18,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522128,
+     "bearing": 126,
+     "dist": 21,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Guglielmo Marconi",
+   "lat": 44.213383,
+   "lon": 11.235012,
+   "buildings": [
+    {
+     "id": 156521697,
+     "bearing": 236,
+     "dist": 15,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522062,
+     "bearing": 17,
+     "dist": 26,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Guglielmo Marconi",
+   "lat": 44.213527,
+   "lon": 11.235395,
+   "buildings": [
+    {
+     "id": 156521503,
+     "bearing": 101,
+     "dist": 29,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521621,
+     "bearing": 106,
+     "dist": 15,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521701,
+     "bearing": 173,
+     "dist": 29,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522062,
+     "bearing": 293,
+     "dist": 24,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Guglielmo Marconi",
+   "lat": 44.214007,
+   "lon": 11.234802,
+   "buildings": [
+    {
+     "id": 156522070,
+     "bearing": 186,
+     "dist": 23,
+     "type": "industrial",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Guglielmo Marconi",
+   "lat": 44.214268,
+   "lon": 11.235428,
+   "buildings": [
+    {
+     "id": 156521595,
+     "bearing": 75,
+     "dist": 26,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Guglielmo Marconi",
+   "lat": 44.214166,
+   "lon": 11.235889,
+   "buildings": [
+    {
+     "id": 156521595,
+     "bearing": 328,
+     "dist": 21,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522149,
+     "bearing": 60,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Guglielmo Marconi",
+   "lat": 44.214046,
+   "lon": 11.236297,
+   "buildings": [
+    {
+     "id": 156521913,
+     "bearing": 183,
+     "dist": 29,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521915,
+     "bearing": 49,
+     "dist": 14,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522149,
+     "bearing": 324,
+     "dist": 28,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Musolesi",
+   "lat": 44.215437,
+   "lon": 11.231977,
+   "buildings": [
+    {
+     "id": 156521889,
+     "bearing": 192,
+     "dist": 28,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Musolesi",
+   "lat": 44.215302,
+   "lon": 11.231557,
+   "buildings": [
+    {
+     "id": 156522008,
+     "bearing": 197,
+     "dist": 25,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Musolesi",
+   "lat": 44.215174,
+   "lon": 11.231156,
+   "buildings": [
+    {
+     "id": 156521831,
+     "bearing": 161,
+     "dist": 21,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521836,
+     "bearing": 357,
+     "dist": 27,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522008,
+     "bearing": 111,
+     "dist": 26,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 1474213158,
+     "bearing": 272,
+     "dist": 22,
+     "type": "public",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Musolesi",
+   "lat": 44.215134,
+   "lon": 11.230296,
+   "buildings": [
+    {
+     "id": 156521993,
+     "bearing": 156,
+     "dist": 22,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522111,
+     "bearing": 17,
+     "dist": 13,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Musolesi",
+   "lat": 44.215094,
+   "lon": 11.229847,
+   "buildings": [
+    {
+     "id": 156521497,
+     "bearing": 17,
+     "dist": 28,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Musolesi",
+   "lat": 44.214958,
+   "lon": 11.228909,
+   "buildings": [
+    {
+     "id": 974124537,
+     "bearing": 270,
+     "dist": 30,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 1333030902,
+     "bearing": 339,
+     "dist": 29,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.215642,
+   "lon": 11.234264,
+   "buildings": [
+    {
+     "id": 156521674,
+     "bearing": 286,
+     "dist": 30,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 974124540,
+     "bearing": 345,
+     "dist": 24,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.214274,
+   "lon": 11.232708,
+   "buildings": [
+    {
+     "id": 156521755,
+     "bearing": 254,
+     "dist": 13,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.213963,
+   "lon": 11.232812,
+   "buildings": [
+    {
+     "id": 156521803,
+     "bearing": 219,
+     "dist": 26,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521902,
+     "bearing": 47,
+     "dist": 23,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Resistenza",
+   "lat": 44.215143,
+   "lon": 11.235719,
+   "buildings": [
+    {
+     "id": 156521531,
+     "bearing": 134,
+     "dist": 18,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521890,
+     "bearing": 62,
+     "dist": 28,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 1530680683,
+     "bearing": 21,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Resistenza",
+   "lat": 44.215165,
+   "lon": 11.236173,
+   "buildings": [
+    {
+     "id": 156521531,
+     "bearing": 237,
+     "dist": 27,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521883,
+     "bearing": 189,
+     "dist": 27,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521890,
+     "bearing": 312,
+     "dist": 16,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.2154,
+   "lon": 11.229857,
+   "buildings": [
+    {
+     "id": 156521497,
+     "bearing": 134,
+     "dist": 11,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521573,
+     "bearing": 250,
+     "dist": 28,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.213963,
+   "lon": 11.234113,
+   "buildings": [
+    {
+     "id": 156521596,
+     "bearing": 270,
+     "dist": 25,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521648,
+     "bearing": 282,
+     "dist": 23,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521813,
+     "bearing": 94,
+     "dist": 21,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via dell'Amarolo",
+   "lat": 44.217792,
+   "lon": 11.239078,
+   "buildings": [
+    {
+     "id": 156521980,
+     "bearing": 353,
+     "dist": 23,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via dell'Amarolo",
+   "lat": 44.21775,
+   "lon": 11.238645,
+   "buildings": [
+    {
+     "id": 156521924,
+     "bearing": 346,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.214976,
+   "lon": 11.228319,
+   "buildings": [
+    {
+     "id": 156521585,
+     "bearing": 294,
+     "dist": 22,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522007,
+     "bearing": 28,
+     "dist": 7,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 974124537,
+     "bearing": 97,
+     "dist": 17,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 1333030900,
+     "bearing": 165,
+     "dist": 11,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Belvedere",
+   "lat": 44.214416,
+   "lon": 11.237946,
+   "buildings": [
+    {
+     "id": 156521548,
+     "bearing": 12,
+     "dist": 23,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521900,
+     "bearing": 130,
+     "dist": 23,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Belvedere",
+   "lat": 44.214395,
+   "lon": 11.238323,
+   "buildings": [
+    {
+     "id": 156521495,
+     "bearing": 46,
+     "dist": 29,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521900,
+     "bearing": 224,
+     "dist": 18,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Belvedere",
+   "lat": 44.214131,
+   "lon": 11.238565,
+   "buildings": [
+    {
+     "id": 156522168,
+     "bearing": 173,
+     "dist": 27,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Belvedere",
+   "lat": 44.213565,
+   "lon": 11.239031,
+   "buildings": [
+    {
+     "id": 156521643,
+     "bearing": 219,
+     "dist": 25,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Belvedere",
+   "lat": 44.213247,
+   "lon": 11.239045,
+   "buildings": [
+    {
+     "id": 156521636,
+     "bearing": 250,
+     "dist": 25,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521643,
+     "bearing": 314,
+     "dist": 23,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521779,
+     "bearing": 95,
+     "dist": 23,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Belvedere",
+   "lat": 44.212944,
+   "lon": 11.238878,
+   "buildings": [
+    {
+     "id": 156521604,
+     "bearing": 225,
+     "dist": 29,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521636,
+     "bearing": 338,
+     "dist": 27,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via delle Rose",
+   "lat": 44.212907,
+   "lon": 11.235727,
+   "buildings": [
+    {
+     "id": 156521954,
+     "bearing": 14,
+     "dist": 24,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via delle Rose",
+   "lat": 44.212921,
+   "lon": 11.236165,
+   "buildings": [
+    {
+     "id": 156521602,
+     "bearing": 195,
+     "dist": 29,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via delle Rose",
+   "lat": 44.213188,
+   "lon": 11.236334,
+   "buildings": [
+    {
+     "id": 156521959,
+     "bearing": 294,
+     "dist": 20,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via delle Rose",
+   "lat": 44.213539,
+   "lon": 11.236445,
+   "buildings": [
+    {
+     "id": 156521499,
+     "bearing": 52,
+     "dist": 24,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522170,
+     "bearing": 273,
+     "dist": 13,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via delle Rose",
+   "lat": 44.213847,
+   "lon": 11.236544,
+   "buildings": [
+    {
+     "id": 156521499,
+     "bearing": 149,
+     "dist": 22,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521719,
+     "bearing": 48,
+     "dist": 25,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521913,
+     "bearing": 252,
+     "dist": 22,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Risorgimento",
+   "lat": 44.217,
+   "lon": 11.236695,
+   "buildings": [
+    {
+     "id": 156521731,
+     "bearing": 292,
+     "dist": 21,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521767,
+     "bearing": 100,
+     "dist": 27,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522144,
+     "bearing": 157,
+     "dist": 27,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Risorgimento",
+   "lat": 44.216753,
+   "lon": 11.23642,
+   "buildings": [
+    {
+     "id": 156521760,
+     "bearing": 301,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Risorgimento",
+   "lat": 44.216485,
+   "lon": 11.236126,
+   "buildings": [
+    {
+     "id": 156521976,
+     "bearing": 325,
+     "dist": 17,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Risorgimento",
+   "lat": 44.216225,
+   "lon": 11.235843,
+   "buildings": [
+    {
+     "id": 821233958,
+     "bearing": 115,
+     "dist": 29,
+     "type": "pavilion",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Guglielmo Marconi",
+   "lat": 44.214129,
+   "lon": 11.233881,
+   "buildings": [
+    {
+     "id": 156521596,
+     "bearing": 200,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521614,
+     "bearing": 242,
+     "dist": 29,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521648,
+     "bearing": 195,
+     "dist": 14,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Guglielmo Marconi",
+   "lat": 44.213692,
+   "lon": 11.234534,
+   "buildings": [
+    {
+     "id": 156521825,
+     "bearing": 182,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522070,
+     "bearing": 58,
+     "dist": 23,
+     "type": "industrial",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Caduti del Lavoro",
+   "lat": 44.213394,
+   "lon": 11.23762,
+   "buildings": [
+    {
+     "id": 156522059,
+     "bearing": 28,
+     "dist": 30,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Caduti del Lavoro",
+   "lat": 44.212809,
+   "lon": 11.237105,
+   "buildings": [
+    {
+     "id": 156521515,
+     "bearing": 312,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521891,
+     "bearing": 116,
+     "dist": 23,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521903,
+     "bearing": 148,
+     "dist": 15,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Caduti del Lavoro",
+   "lat": 44.212548,
+   "lon": 11.236857,
+   "buildings": [
+    {
+     "id": 156521712,
+     "bearing": 132,
+     "dist": 12,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Caduti del Lavoro",
+   "lat": 44.21225,
+   "lon": 11.236585,
+   "buildings": [
+    {
+     "id": 156521977,
+     "bearing": 115,
+     "dist": 24,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Caduti del Lavoro",
+   "lat": 44.211091,
+   "lon": 11.235651,
+   "buildings": [
+    {
+     "id": 823526570,
+     "bearing": 129,
+     "dist": 16,
+     "type": "grandstand",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Fondazza",
+   "lat": 44.219632,
+   "lon": 11.230936,
+   "buildings": [
+    {
+     "id": 156522162,
+     "bearing": 339,
+     "dist": 28,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via dei Loghi",
+   "lat": 44.211503,
+   "lon": 11.239138,
+   "buildings": [
+    {
+     "id": 156521808,
+     "bearing": 337,
+     "dist": 28,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via dei Loghi",
+   "lat": 44.211987,
+   "lon": 11.237963,
+   "buildings": [
+    {
+     "id": 1530680690,
+     "bearing": 208,
+     "dist": 22,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via dei Loghi",
+   "lat": 44.211243,
+   "lon": 11.238889,
+   "buildings": [
+    {
+     "id": 823526566,
+     "bearing": 288,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via dei Loghi",
+   "lat": 44.211163,
+   "lon": 11.238584,
+   "buildings": [
+    {
+     "id": 156521651,
+     "bearing": 176,
+     "dist": 15,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521833,
+     "bearing": 262,
+     "dist": 18,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 823526566,
+     "bearing": 23,
+     "dist": 16,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.211914,
+   "lon": 11.236838,
+   "buildings": [
+    {
+     "id": 156521718,
+     "bearing": 94,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521977,
+     "bearing": 4,
+     "dist": 27,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Guglielmo Marconi",
+   "lat": 44.213711,
+   "lon": 11.236916,
+   "buildings": [
+    {
+     "id": 156521499,
+     "bearing": 257,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521927,
+     "bearing": 12,
+     "dist": 24,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Guglielmo Marconi",
+   "lat": 44.213083,
+   "lon": 11.238526,
+   "buildings": [
+    {
+     "id": 156521636,
+     "bearing": 62,
+     "dist": 20,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522150,
+     "bearing": 11,
+     "dist": 17,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via della Chiesa",
+   "lat": 44.21902,
+   "lon": 11.240389,
+   "buildings": [
+    {
+     "id": 156521702,
+     "bearing": 57,
+     "dist": 26,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via della Chiesa",
+   "lat": 44.221546,
+   "lon": 11.233185,
+   "buildings": [
+    {
+     "id": 156522003,
+     "bearing": 321,
+     "dist": 18,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via della Chiesa",
+   "lat": 44.221665,
+   "lon": 11.232766,
+   "buildings": [
+    {
+     "id": 156521989,
+     "bearing": 260,
+     "dist": 17,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522003,
+     "bearing": 88,
+     "dist": 22,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Bosco dei Grilli",
+   "lat": 44.213168,
+   "lon": 11.235335,
+   "buildings": [
+    {
+     "id": 156521701,
+     "bearing": 38,
+     "dist": 13,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521729,
+     "bearing": 236,
+     "dist": 15,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Bologna",
+   "lat": 44.212582,
+   "lon": 11.238943,
+   "buildings": [
+    {
+     "id": 156521901,
+     "bearing": 58,
+     "dist": 27,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Bologna",
+   "lat": 44.212315,
+   "lon": 11.239258,
+   "buildings": [
+    {
+     "id": 156521824,
+     "bearing": 221,
+     "dist": 26,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.214974,
+   "lon": 11.228277,
+   "buildings": [
+    {
+     "id": 156521585,
+     "bearing": 299,
+     "dist": 19,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521692,
+     "bearing": 234,
+     "dist": 29,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522007,
+     "bearing": 45,
+     "dist": 10,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 974124537,
+     "bearing": 96,
+     "dist": 21,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 1333030900,
+     "bearing": 149,
+     "dist": 12,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.215981,
+   "lon": 11.231784,
+   "buildings": [
+    {
+     "id": 156521680,
+     "bearing": 24,
+     "dist": 26,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156522188,
+     "bearing": 271,
+     "dist": 18,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Belvedere",
+   "lat": 44.214839,
+   "lon": 11.236992,
+   "buildings": [
+    {
+     "id": 156521790,
+     "bearing": 174,
+     "dist": 30,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521908,
+     "bearing": 184,
+     "dist": 24,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "Via Belvedere",
+   "lat": 44.214581,
+   "lon": 11.237276,
+   "buildings": [
+    {
+     "id": 156521790,
+     "bearing": 268,
+     "dist": 20,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521879,
+     "bearing": 62,
+     "dist": 27,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 156521908,
+     "bearing": 282,
+     "dist": 25,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "street": "?",
+   "lat": 44.214834,
+   "lon": 11.227778,
+   "buildings": [
+    {
+     "id": 156521692,
+     "bearing": 97,
+     "dist": 16,
+     "type": "yes",
+     "name": ""
+    },
+    {
+     "id": 1333030903,
+     "bearing": 294,
+     "dist": 10,
+     "type": "yes",
+     "name": ""
+    }
+   ]
+  }
+ ]
+}
